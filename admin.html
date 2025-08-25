@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>퀴즈 결과 분석 대시보드</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 퀴즈 결과 분석 대시보드</h1>
+        <div id="stats-container">
+            <div class="stat-card">
+                <h3>총 참가자 수</h3>
+                <p id="total-participants">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>평균 점수</h3>
+                <p id="average-score">0</p>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <h3>점수 분포도</h3>
+            <canvas id="score-distribution-chart"></canvas>
+        </div>
+
+        <div class="table-container">
+            <h3>🤯 가장 많이 틀린 문제 TOP 5</h3>
+            <table id="most-missed-questions">
+                <thead>
+                    <tr>
+                        <th>순위</th>
+                        <th>질문</th>
+                        <th>오답 횟수</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </div>
+         <button id="reload-btn">새로고침</button>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    
+    <script src="questions.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
